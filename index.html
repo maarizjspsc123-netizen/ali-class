@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%231d4ed8%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22330%22%20font-size%3D%22200%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ESD%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%231d4ed8%22%2F%3E%3Ctext%20x%3D%22256%22%20y%3D%22330%22%20font-size%3D%22200%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22bold%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ESD%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>School Desk</title>
+<style>
+:root{--b:#1d4ed8;--bg:#f4f6fb;--tx:#111827;--mt:#6b7280;--ok:#15803d;--dg:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Naskh Arabic","Segoe UI",sans-serif;background:var(--bg);color:var(--tx);font-size:16px}
+header{background:var(--b);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}
+#bk{background:#fef3c7;color:#78350f;padding:8px 14px;font-size:14px;display:none}
+nav{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:44px;z-index:4}
+nav button{flex:none;border:0;background:none;padding:12px 14px;font-size:15px;color:var(--mt);border-bottom:3px solid transparent}
+nav button.on{color:var(--b);border-bottom-color:var(--b);font-weight:600}
+main{padding:12px;max-width:900px;margin:auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h2{font-size:16px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:13px;color:var(--mt);margin-bottom:6px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:var(--tx);margin-top:3px}
+textarea{min-height:60px;font-family:"Noto Naskh Arabic",system-ui,sans-serif}
+button{background:var(--b);color:#fff;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
+button.alt{background:#e5e7eb;color:var(--tx)}
+button.del{background:#fee2e2;color:var(--dg)}
+button.danger{background:var(--dg);color:#fff}
+button.sm{padding:6px 9px;font-size:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eef0f4}
+.item small{display:block;color:var(--mt);font-size:13px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.muted{color:var(--mt)}
+.grow{display:grid;grid-template-columns:1fr 90px auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eef0f4}
+.grow.ocr{grid-template-columns:60px 1fr 80px}
+.grow label{margin:0;display:flex;gap:4px;align-items:center;font-size:13px}
+.grow input{margin:0}
+.grow label input{width:auto}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--dg);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #e5e7eb;padding:6px;text-align:center}
+th{background:#f3f4f6}
+td.n,th.n{text-align:left}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.hidden{display:none}
+.sheet>div{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;transition:.25s;z-index:30;max-width:90%;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+.chk{display:flex;gap:6px;align-items:center}
+.chk input{width:auto}
+.pq{display:grid;grid-template-columns:1fr 70px;gap:8px;margin-bottom:8px}
+.pq textarea,.pq input{margin:0}
+#printArea{display:none}
+.pp li{margin-bottom:10px}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important;padding:10mm;color:#000;background:#fff}
+ #printArea table td,#printArea table th{border:1px solid #000}
+}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>School Desk</h1><span id="ver" style="color:#dbeafe">v3.2</span></header>
+<div id="bk"></div>
+<nav>
+ <button data-tab="classes" class="on">Classes</button>
+ <button data-tab="students">Students</button>
+ <button data-tab="marks">Marks</button>
+ <button data-tab="results">Results</button>
+ <button data-tab="paper">Paper</button>
+ <button data-tab="lesson">Lesson</button>
+ <button data-tab="records">Records</button>
+ <button data-tab="backup">Backup</button>
+</nav>
+<main>
+
+<section id="t-classes" class="tab on">
+ <div class="card">
+  <h2>Classes</h2>
+  <div class="row"><input id="cName" placeholder="Class, e.g. 9A" style="flex:1"><button data-act="addClass">Add</button></div>
+  <div id="clsList"></div>
+ </div>
+ <div class="card">
+  <h2>Subjects and pass marks</h2>
+  <div class="grid2">
+   <div><label>Subject</label><input id="sName" placeholder="e.g. Biology"></div>
+   <div><label>Pass %</label><input id="sPass" type="number" value="40"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="addSubject">Add subject</button></div>
+  <div id="subList"></div>
+ </div>
+</section>
+
+<section id="t-students" class="tab">
+ <div class="card">
+  <h2>Add student (full record)</h2>
+  <div id="stForm"></div>
+  <div class="row" style="margin-top:8px"><button data-act="addStudent">Save student</button></div>
+ </div>
+ <div class="card">
+  <div class="grid2">
+   <div><label>Search</label><input id="stQ" placeholder="Name, admission, roll, CNIC, phone"></div>
+   <div><label>Class</label><select id="stFilter"></select></div>
+  </div>
+  <p id="stCount" class="muted"></p>
+  <label class="chk"><input type="checkbox" id="rcMarks" checked> Report card par marks dikhayein</label>
+  <div id="stList"></div>
+ </div>
+</section>
+
+<section id="t-marks" class="tab">
+ <div class="card">
+  <h2>New test</h2>
+  <div class="grid2">
+   <div><label>Class</label><select id="tClass"></select></div>
+   <div><label>Subject</label><select id="tSub"></select></div>
+   <div><label>Test name</label><input id="tName" value="Weekly Test"></div>
+   <div><label>Max marks</label><input id="tMax" type="number" value="20"></div>
+   <div><label>Date</label><input id="tDate" type="date"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="addTest">Create test</button></div>
+ </div>
+ <div class="card">
+  <h2>Enter marks</h2>
+  <label>Test</label>
+  <select id="mTest"></select>
+  <div id="mGrid" style="margin-top:10px"></div>
+ </div>
+ <div class="card">
+  <h2>Marks from photo</h2>
+  <p class="muted" style="margin-top:0">Select a test first, then take or choose a photo of the marks sheet.</p>
+  <div class="grid2">
+   <div><label>Photo</label><input id="mPhoto" type="file" accept="image/*"></div>
+   <div><label>Language</label><select id="mLang"><option value="eng">English</option><option value="eng+urd">English + Urdu</option></select></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="readMarks">Read photo</button></div>
+  <div id="mOcr" style="margin-top:10px"></div>
+ </div>
+ <div class="card">
+  <h2>Tests</h2>
+  <div id="testList"></div>
+ </div>
+</section>
+
+<section id="t-results" class="tab">
+ <div class="card">
+  <h2>Search results</h2>
+  <input id="rQ" placeholder="Type: Biology, 9, G. Science, Islamiyat, name, date..." autocomplete="off">
+  <div class="grid2" style="margin-top:8px">
+   <div><label>Class</label><select id="rClass"></select></div>
+   <div><label>Subject</label><select id="rSub"></select></div>
+   <div><label>From date</label><input id="rFrom" type="date"></div>
+   <div><label>To date</label><input id="rTo" type="date"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:10px">
+   <span id="rCount" class="muted"></span>
+   <button class="alt sm" data-act="exportRes">Download CSV</button>
+  </div>
+  <div id="rList"></div>
+ </div>
+ <div class="card">
+  <h2>Class report (all tests)</h2>
+  <div class="row"><select id="rcClass" style="flex:1"></select><button class="alt sm" data-act="exportMatrix">CSV</button></div>
+  <div id="rcTable" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<section id="t-paper" class="tab">
+ <div class="card">
+  <h2>Add question</h2>
+  <div class="grid2">
+   <div><label>Subject</label><select id="qSub"></select></div>
+   <div><label>Type</label><select id="qType"><option>MCQ</option><option selected>Short</option><option>Long</option></select></div>
+  </div>
+  <label style="margin-top:8px">Question</label>
+  <textarea id="qText" dir="auto"></textarea>
+  <div class="grid2" style="margin-top:8px">
+   <div><label>Marks</label><input id="qMarks" type="number" value="2"></div>
+   <div><label>Answer (optional)</label><input id="qAns" dir="auto"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="addQ">Save question</button></div>
+ </div>
+ <div class="card">
+  <h2>Bulk paste</h2>
+  <p class="muted" style="margin-top:0">One question per line. Add [5] at the end for marks. Numbers at the start are removed.</p>
+  <textarea id="qBulk" rows="5" dir="auto"></textarea>
+  <div class="row" style="margin-top:8px"><button data-act="addBulk">Add all</button></div>
+ </div>
+ <div class="card">
+  <h2>Question paper photo (English or Urdu)</h2>
+  <div class="grid2">
+   <div><label>Photo</label><input id="qPhoto" type="file" accept="image/*"></div>
+   <div><label>Language</label><select id="qLang"><option value="eng">English</option><option value="urd">Urdu</option><option value="eng+urd">English + Urdu</option></select></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="readQ">Read photo</button></div>
+  <textarea id="qOcr" rows="5" dir="auto" style="margin-top:8px"></textarea>
+  <div class="row" style="margin-top:8px"><button data-act="addOcr">Add these questions</button></div>
+ </div>
+ <div class="card">
+  <h2>Question bank</h2>
+  <select id="qFilter"></select>
+  <div id="qList" style="margin-top:8px"></div>
+ </div>
+ <div class="card">
+  <h2>Generate paper</h2>
+  <div class="grid2">
+   <div><label>Subject</label><select id="pSub"></select></div>
+   <div><label>Number of questions</label><input id="pCount" type="number" value="10"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button data-act="genPaper">Generate</button></div>
+  <div id="pEdit" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section id="t-lesson" class="tab">
+ <div class="card">
+  <h2>New lesson plan</h2>
+  <div class="grid2">
+   <div><label>Class</label><select id="lCls"></select></div>
+   <div><label>Subject</label><select id="lSub"></select></div>
+   <div><label>Title</label><input id="lTitle" dir="auto"></div>
+   <div><label>Date</label><input id="lDate" type="date"></div>
+  </div>
+  <label style="margin-top:8px">Objectives</label><textarea id="lObj" dir="auto"></textarea>
+  <label style="margin-top:8px">Activities</label><textarea id="lAct" rows="4" dir="auto"></textarea>
+  <label style="margin-top:8px">Homework</label><textarea id="lHw" dir="auto"></textarea>
+  <div class="row" style="margin-top:8px"><button data-act="saveLesson">Save lesson plan</button></div>
+ </div>
+ <div class="card"><h2>Saved lesson plans</h2><div id="lList"></div></div>
+</section>
+
+<section id="t-backup" class="tab">
+ <div class="card">
+  <h2>Backup and restore</h2>
+  <p class="muted" style="margin-top:0">Data is stored in this browser only. Download a backup regularly (every week).</p>
+  <div class="row"><button data-act="exportBackup">Download backup</button><button class="alt" data-act="exportCsvAll">All results CSV</button></div>
+  <p id="bkInfo" class="muted"></p>
+ </div>
+ <div class="card">
+  <h2>Restore from backup</h2>
+  <p class="muted" style="margin-top:0">This replaces all data in the app.</p>
+  <input id="impFile" type="file" accept="application/json,.json">
+  <div class="row" style="margin-top:8px"><button class="alt" id="impBtn" data-act="importBackup">Restore file</button></div>
+ </div>
+</section>
+
+<section id="t-records" class="tab">
+ <div class="card">
+  <h2>Import students from Excel / CSV</h2>
+  <p class="muted" style="margin-top:0">Pehli row mein headers hon, jaise: Admission, Name, Roll, Class, CNIC, DOB, Gender, Father, Father CNIC, Profession, Mother, Mother CNIC, Phone, Gmail, Address. Admission number same ho to record update hoga, naya ho to add hoga.</p>
+  <input id="impXl" type="file" accept=".xlsx,.xls,.csv">
+  <div class="row" style="margin-top:8px"><button data-act="readXl">Read file</button></div>
+  <div id="xlPreview" style="margin-top:8px"></div>
+ </div>
+ <div class="card">
+  <h2>Class teacher</h2>
+  <label>Class</label>
+  <select id="recClass"></select>
+  <div id="teacherForm" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:8px"><button data-act="saveTeacher">Save teacher</button></div>
+ </div>
+ <div class="card">
+  <h2>Download records (Excel)</h2>
+  <div class="row"><button data-act="exportClassXlsx">Selected class record (.xlsx)</button><button class="alt" data-act="exportAllXlsx">All students (.xlsx)</button></div>
+  <p class="muted">File mein Students, Results aur Class Teacher ki sheets hongi. Ise Google Drive par save kar sakti hain.</p>
+  <p class="muted"><b>Privacy:</b> student ka data sirf is browser mein save hota hai. Ye data GitHub repo par upload na karein, kyunke repo public hai.</p>
+ </div>
+</section>
+
+</main>
+
+<div id="sheet" class="sheet hidden"><div>
+ <h2 id="shTitle" style="font-size:17px;margin-top:0"></h2>
+ <div id="shBody"></div>
+ <div class="row" style="margin-top:12px"><button id="shSave" style="flex:1">Save</button><button class="alt" data-act="closeSheet" style="flex:1">Cancel</button></div>
+</div></div>
+
+<div id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+/* ---------- constants & helpers ---------- */
+const KEY='schoolDesk.v3', OLD_KEY='simpleSchool';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const blank=()=>({v:3,classes:[],subjects:[],students:[],tests:[],results:[],questions:[],lessons:[],lastBackup:0});
+const by=(arr,id)=>arr.find(x=>x.id===id);
+const ACT={};
+let loadErr=false;
+
+/* ---------- storage & migration from v1 (simpleSchool) ---------- */
+function migrateV1(o){
+  const d=blank(); const cm={}, sm={}, tm={}, stuClass={};
+  const cls=n=>{ n=String(n||'Unknown').trim(); if(!cm[n]){cm[n]=uid(); d.classes.push({id:cm[n],name:n});} return cm[n]; };
+  const sub=n=>{ n=String(n||'General').trim(); if(!sm[n]){sm[n]=uid(); d.subjects.push({id:sm[n],name:n,pass:33});} return sm[n]; };
+  for(const s of (o.students||[])){
+    const id=s.id||uid(); stuClass[id]=cls(s.grade);
+    d.students.push({id,classId:stuClass[id],roll:String(s.roll||''),name:s.name||'',father:s.father||''});
+  }
+  for(const m of (o.marks||[])){
+    const cid=stuClass[m.studentId]; if(!cid) continue;
+    const sid=sub(m.subject); const key=[cid,sid,m.exam,m.date].join('|');
+    if(!tm[key]){ tm[key]=uid(); d.tests.push({id:tm[key],classId:cid,subjectId:sid,name:m.exam||'Test',max:Number(m.max)||20,date:m.date||today()}); }
+    d.results.push({id:uid(),testId:tm[key],studentId:m.studentId,obt:Number(m.obt)||0,absent:false});
+  }
+  localStorage.setItem(KEY,JSON.stringify(d));
+  return d;
+}
+function load(){
+  try{
+    const s=localStorage.getItem(KEY); if(s) return Object.assign(blank(),JSON.parse(s));
+    const o=localStorage.getItem(OLD_KEY); if(o) return migrateV1(JSON.parse(o));
+  }catch(e){ loadErr=true; console.error(e); }
+  return blank();
+}
+let D=load();
+function save(){
+  if(loadErr){ toast('Data load error: save band hai. Backup restore karein.'); return false; }
+  try{ localStorage.setItem(KEY,JSON.stringify(D)); return true; }
+  catch(e){ toast('Save nahi hua (storage full?)'); return false; }
+}
+
+/* ---------- UI helpers ---------- */
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2800); }
+function download(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));
+  const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function csvLine(arr){ return arr.map(v=>{ const s=String(v==null?'':v); return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(','); }
+function toCsv(rows){ return '﻿'+rows.map(csvLine).join('\r\n'); }
+function armDel(btn,fn,label){
+  if(btn.dataset.armed){ clearTimeout(btn._t); fn(); return; }
+  btn.dataset.armed='1'; btn.dataset.label=btn.textContent; btn.textContent=label||'Yes, delete?'; btn.classList.add('danger');
+  btn._t=setTimeout(()=>{ delete btn.dataset.armed; btn.textContent=btn.dataset.label; btn.classList.remove('danger'); },4000);
+}
+function openSheet(title,fields,onSave){
+  $('shTitle').textContent=title;
+  $('shBody').innerHTML=fields.map(f=>{
+    if(f.type==='select') return `<label>${f.label}<select id="sh_${f.k}">${f.options}</select></label>`;
+    if(f.type==='check') return `<label class="chk"><input type="checkbox" id="sh_${f.k}" ${f.value?'checked':''}> ${f.label}</label>`;
+    if(f.type==='textarea') return `<label>${f.label}<textarea id="sh_${f.k}" dir="auto">${esc(f.value)}</textarea></label>`;
+    return `<label>${f.label}<input id="sh_${f.k}" type="${f.type||'text'}" ${f.step?`step="${f.step}"`:''} value="${esc(f.value)}" dir="auto"></label>`;
+  }).join('');
+  fields.forEach(f=>{ if(f.type==='select') $('sh_'+f.k).value=f.value; });
+  $('sheet').classList.remove('hidden');
+  $('shSave').onclick=()=>{ const v={}; fields.forEach(f=>{ const el=$('sh_'+f.k); v[f.k]=f.type==='check'?el.checked:el.value; }); onSave(v); };
+}
+function closeSheet(){ $('sheet').classList.add('hidden'); }
+ACT.closeSheet=closeSheet;
+
+/* ---------- lookups ---------- */
+const clsName=id=>(by(D.classes,id)||{}).name||'?';
+const subObj=id=>by(D.subjects,id)||{name:'?',pass:33};
+const subName=id=>subObj(id).name;
+const testOf=id=>by(D.tests,id);
+const studOf=id=>by(D.students,id);
+const sortedClasses=()=>D.classes.slice().sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+const sortedSubjects=()=>D.subjects.slice().sort((a,b)=>a.name.localeCompare(b.name));
+const cmpRoll=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+const pctOf=(o,m)=>m?Math.round(o/m*1000)/10:0;
+/* FBISE grade bands (naya scale). Source: FBISE notification reports, Oct 2025 */
+const GBANDS=[[96,'A++'],[91,'A+'],[86,'A'],[81,'B++'],[76,'B+'],[71,'B'],[61,'C+'],[51,'C'],[40,'D']];
+/* GPA values (5.0 scale). C, C+ aur D ke GPA sources mein mukammal nahi the: school se confirm karein */
+const GPA_T={'A++':5.0,'A+':4.7,'A':4.3,'B++':4.0,'B+':3.7,'B':3.3,'C+':3.0,'C':2.0,'D':1.0,'U':0};
+function grade(p){ for(const [min,g] of GBANDS){ if(p>=min) return g; } return 'U'; }
+function gpaOf(p){ return GPA_T[grade(p)]; }
+
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,'');
+function putResult(tid,sid,obt,absent){
+  const r=D.results.find(x=>x.testId===tid&&x.studentId===sid);
+  if(r){ r.obt=obt; r.absent=!!absent; } else D.results.push({id:uid(),testId:tid,studentId:sid,obt,absent:!!absent});
+}
+function allRows(){ return D.results.map(r=>{ const t=testOf(r.testId), s=studOf(r.studentId); return t&&s?{r,t,s}:null; }).filter(Boolean); }
+
+/* ---------- select boxes ---------- */
+const cOpts=all=>(all?'<option value="">All</option>':'')+sortedClasses().map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+const sOpts=all=>(all?'<option value="">All</option>':'')+sortedSubjects().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+const SEL=[['n_classId',0,cOpts],['recClass',0,cOpts],['stFilter',1,cOpts],['tClass',0,cOpts],['tSub',0,sOpts],['rClass',1,cOpts],['rSub',1,sOpts],['rcClass',0,cOpts],['lCls',0,cOpts],['lSub',0,sOpts],['qSub',0,sOpts],['qFilter',1,sOpts],['pSub',0,sOpts]];
+function fillSelects(){
+  for(const [id,all,fn] of SEL){
+    const el=$(id); if(!el) continue;
+    const v=el.value; el.innerHTML=fn(all);
+    if([...el.options].some(o=>o.value===v)) el.value=v;
+  }
+}
+
+/* ---------- classes & subjects ---------- */
+ACT.addClass=()=>{
+  const n=$('cName').value.trim(); if(!n) return toast('Class ka naam likhein');
+  if(D.classes.some(c=>c.name.toLowerCase()===n.toLowerCase())) return toast('Ye class pehle se hai');
+  D.classes.push({id:uid(),name:n}); save(); $('cName').value=''; refresh(); toast('Class added');
+};
+ACT.addSubject=()=>{
+  const n=$('sName').value.trim(); if(!n) return toast('Subject ka naam likhein');
+  if(D.subjects.some(s=>s.name.toLowerCase()===n.toLowerCase())) return toast('Ye subject pehle se hai');
+  const p=Number($('sPass').value); D.subjects.push({id:uid(),name:n,pass:isNaN(p)?33:p});
+  save(); $('sName').value=''; refresh(); toast('Subject added');
+};
+ACT.editClass=btn=>{
+  const c=by(D.classes,btn.dataset.id); if(!c) return;
+  openSheet('Rename class',[{k:'name',label:'Class name',value:c.name}],v=>{
+    const n=v.name.trim(); if(!n) return toast('Naam likhein');
+    c.name=n; save(); closeSheet(); refresh(); toast('Renamed');
+  });
+};
+ACT.delClass=btn=>armDel(btn,()=>{
+  const id=btn.dataset.id;
+  if(D.students.some(s=>s.classId===id)) return toast('Pehle is class ke students hatayein');
+  const tids=D.tests.filter(t=>t.classId===id).map(t=>t.id);
+  D.results=D.results.filter(r=>!tids.includes(r.testId));
+  D.tests=D.tests.filter(t=>t.classId!==id);
+  D.classes=D.classes.filter(c=>c.id!==id);
+  save(); refresh(); toast('Class deleted');
+});
+ACT.editSubject=btn=>{
+  const s=by(D.subjects,btn.dataset.id); if(!s) return;
+  openSheet('Edit subject',[{k:'name',label:'Subject',value:s.name},{k:'pass',label:'Pass %',type:'number',value:s.pass}],v=>{
+    if(!v.name.trim()) return toast('Naam likhein');
+    s.name=v.name.trim(); s.pass=Number(v.pass)||0; save(); closeSheet(); refresh();
+  });
+};
+ACT.delSubject=btn=>armDel(btn,()=>{
+  const id=btn.dataset.id;
+  if(D.tests.some(t=>t.subjectId===id)||D.questions.some(q=>q.subject===id)) return toast('Is subject ke tests ya questions maujood hain');
+  D.subjects=D.subjects.filter(s=>s.id!==id); save(); refresh(); toast('Subject deleted');
+});
+function renderClasses(){
+  $('clsList').innerHTML=sortedClasses().map(c=>{
+    const n=D.students.filter(s=>s.classId===c.id).length;
+    return `<div class="item"><div><b dir="auto">${esc(c.name)}</b><small>${n} students</small></div><div class="acts"><button class="sm alt" data-act="editClass" data-id="${c.id}">Rename</button><button class="sm del" data-act="delClass" data-id="${c.id}">Delete</button></div></div>`;
+  }).join('')||'<p class="muted">Abhi koi class nahi.</p>';
+  $('subList').innerHTML=sortedSubjects().map(s=>`<div class="item"><div><b dir="auto">${esc(s.name)}</b><small>Pass: ${s.pass}%</small></div><div class="acts"><button class="sm alt" data-act="editSubject" data-id="${s.id}">Edit</button><button class="sm del" data-act="delSubject" data-id="${s.id}">Delete</button></div></div>`).join('')||'<p class="muted">Abhi koi subject nahi.</p>';
+}
+
+/* ---------- students: full records ---------- */
+const SF=[
+ ['admission','Admission no.','text'],['roll','Roll no.','text'],['name','Student name','text'],
+ ['cnic','Student CNIC / B-Form','text'],['dob','Date of birth (dd-mm-yyyy)','text'],['gender','Gender','text'],
+ ['father','Father name','text'],['fatherCnic','Father CNIC','text'],['fatherProf','Father profession','text'],
+ ['mother','Mother name','text'],['motherCnic','Mother CNIC','text'],
+ ['phone','Phone','text'],['email','Gmail ID(s)','text'],
+ ['address','Address','textarea'],['notes','Notes','textarea']
+];
+function formHtml(prefix,s){
+  s=s||{};
+  const head=`<label>Class<select id="${prefix}_classId"></select></label>`;
+  const body=SF.map(([k,l,t])=>t==='textarea'
+    ?`<label style="grid-column:1/-1">${l}<textarea id="${prefix}_${k}" dir="auto">${esc(s[k])}</textarea></label>`
+    :`<label>${l}<input id="${prefix}_${k}" dir="auto" value="${esc(s[k])}"></label>`).join('');
+  return `<div class="grid2">${head}${body}</div>`;
+}
+function renderStudentForm(){
+  const box=$('stForm'); if(!box||box.dataset.ready) return;
+  box.innerHTML=formHtml('n',{}); box.dataset.ready='1';
+}
+function readForm(prefix){
+  const o={}; SF.forEach(([k])=>{ const el=$(prefix+'_'+k); o[k]=el?el.value.trim():''; });
+  const c=$(prefix+'_classId'); o.classId=c?c.value:'';
+  return o;
+}
+function clearForm(prefix){ SF.forEach(([k])=>{ const el=$(prefix+'_'+k); if(el) el.value=''; }); }
+function studentError(o,selfId){
+  if(!o.classId) return 'Class chunein';
+  if(!o.name) return 'Student ka naam likhein';
+  if(o.admission&&D.students.some(s=>s.id!==selfId&&s.admission===o.admission)) return 'Ye admission number pehle se kisi student ka hai';
+  if(o.roll&&D.students.some(s=>s.id!==selfId&&s.classId===o.classId&&s.roll===o.roll)) return 'Is class mein ye roll number pehle se hai';
+  return '';
+}
+ACT.addStudent=()=>{
+  const o=readForm('n'); const err=studentError(o,null); if(err) return toast(err);
+  D.students.push(Object.assign({id:uid()},o)); save(); clearForm('n'); refresh(); toast('Student added');
+};
+ACT.editStudent=btn=>{
+  const s=studOf(btn.dataset.id); if(!s) return;
+  const fields=[{k:'classId',label:'Class',type:'select',options:cOpts(false),value:s.classId}]
+    .concat(SF.map(([k,l,t])=>({k,label:l,type:t,value:s[k]||''})));
+  openSheet('Edit student',fields,v=>{
+    const o={}; Object.keys(v).forEach(k=>o[k]=String(v[k]||'').trim());
+    const err=studentError(o,s.id); if(err) return toast(err);
+    Object.assign(s,o); save(); closeSheet(); refresh(); toast('Saved');
+  });
+};
+ACT.delStudent=btn=>armDel(btn,()=>{
+  const id=btn.dataset.id;
+  D.students=D.students.filter(s=>s.id!==id);
+  D.results=D.results.filter(r=>r.studentId!==id);
+  save(); refresh(); toast('Student deleted');
+});
+function renderStudents(){
+  const f=$('stFilter').value;
+  const q=($('stQ')?$('stQ').value:'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list=D.students
+    .filter(s=>(!f||s.classId===f)&&(!q.length||q.every(t=>[s.admission,s.roll,s.name,s.cnic,s.father,s.phone,s.email,clsName(s.classId)].join(' ').toLowerCase().includes(t))))
+    .sort((a,b)=>clsName(a.classId).localeCompare(clsName(b.classId),undefined,{numeric:true})||cmpRoll(a.roll,b.roll));
+  $('stCount').textContent=`${list.length} student(s)`;
+  $('stList').innerHTML=list.map(s=>`<div class="item"><div><b dir="auto">${esc(s.roll)}. ${esc(s.name)}</b><small>Adm: ${esc(s.admission||'-')} · ${esc(clsName(s.classId))} · CNIC: ${esc(s.cnic||'-')}</small><small>Father: <span dir="auto">${esc(s.father)}</span> · Phone: ${esc(s.phone||'-')}</small></div><div class="acts"><button class="sm alt" data-act="editStudent" data-id="${s.id}">Edit</button><button class="sm alt" data-act="reportCard" data-id="${s.id}">Report</button><button class="sm del" data-act="delStudent" data-id="${s.id}">Delete</button></div></div>`).join('')||'<p class="muted">Koi student nahi.</p>';
+}
+
+/* ---------- tests & marks entry ---------- */
+ACT.addTest=()=>{
+  const cls=$('tClass').value, sub=$('tSub').value, name=$('tName').value.trim()||'Test';
+  const max=Number($('tMax').value), date=$('tDate').value||today();
+  if(!cls||!sub) return toast('Class aur subject chunein');
+  if(!(max>0)) return toast('Max marks sahi likhein');
+  const t={id:uid(),classId:cls,subjectId:sub,name,max,date};
+  D.tests.push(t); save(); refresh(); $('mTest').value=t.id; renderGrid(); toast('Test created, ab marks likhein');
+};
+function fillTests(){
+  const el=$('mTest'); if(!el) return; const v=el.value;
+  const list=D.tests.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  el.innerHTML=list.map(t=>`<option value="${t.id}">${esc(t.date)} · ${esc(clsName(t.classId))} · ${esc(subName(t.subjectId))} · ${esc(t.name)} (${t.max})</option>`).join('')||'<option value="">Pehle test banayein</option>';
+  if([...el.options].some(o=>o.value===v)) el.value=v;
+}
+function renderGrid(){
+  const box=$('mGrid'); const t=testOf($('mTest').value);
+  if(!t){ box.innerHTML='<p class="muted">Test select karein.</p>'; return; }
+  const studs=D.students.filter(s=>s.classId===t.classId).sort((a,b)=>cmpRoll(a.roll,b.roll));
+  if(!studs.length){ box.innerHTML='<p class="muted">Is class mein students nahi hain.</p>'; return; }
+  box.innerHTML=`<p class="muted">Max ${t.max} · ${esc(clsName(t.classId))} · ${esc(subName(t.subjectId))} · Enter dabane se agla box</p>`+
+    studs.map(s=>{
+      const r=D.results.find(x=>x.testId===t.id&&x.studentId===s.id); const ab=!!(r&&r.absent);
+      return `<div class="grow"><span dir="auto">${esc(s.roll)}. ${esc(s.name)}</span><input type="number" inputmode="decimal" min="0" max="${t.max}" step="0.5" data-stu="${s.id}" value="${r&&!ab?r.obt:''}" ${ab?'disabled':''}><label><input type="checkbox" data-abs="${s.id}" ${ab?'checked':''}>AB</label></div>`;
+    }).join('')+`<div class="row" style="margin-top:12px"><button data-act="saveMarks" style="flex:1">Save marks</button></div>`;
+}
+ACT.saveMarks=()=>{
+  const t=testOf($('mTest').value); if(!t) return;
+  let n=0, bad=0;
+  for(const s of D.students.filter(x=>x.classId===t.classId)){
+    const inp=document.querySelector(`[data-stu="${s.id}"]`); if(!inp) continue;
+    const ab=document.querySelector(`[data-abs="${s.id}"]`); const absent=!!(ab&&ab.checked);
+    if(absent){ putResult(t.id,s.id,0,true); n++; continue; }
+    if(inp.value==='') continue;
+    const obt=Number(inp.value);
+    if(isNaN(obt)||obt<0||obt>t.max){ bad++; continue; }
+    putResult(t.id,s.id,obt,false); n++;
+  }
+  save(); refresh(); toast(`${n} saved${bad?', '+bad+' galat (max se zyada)':''}`);
+};
+ACT.editTest=btn=>{
+  const t=testOf(btn.dataset.id); if(!t) return;
+  openSheet(`${clsName(t.classId)} · ${subName(t.subjectId)}`,[
+    {k:'name',label:'Test name',value:t.name},
+    {k:'max',label:'Max marks',type:'number',value:t.max},
+    {k:'date',label:'Date',type:'date',value:t.date}
+  ],v=>{
+    const max=Number(v.max); if(!(max>0)) return toast('Max marks sahi likhein');
+    Object.assign(t,{name:v.name.trim()||'Test',max,date:v.date||t.date});
+    save(); closeSheet(); refresh(); toast('Test updated');
+  });
+};
+ACT.delTest=btn=>armDel(btn,()=>{
+  const id=btn.dataset.id;
+  D.results=D.results.filter(r=>r.testId!==id); D.tests=D.tests.filter(t=>t.id!==id);
+  save(); refresh(); toast('Test deleted');
+});
+function renderTests(){
+  $('testList').innerHTML=D.tests.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>{
+    const n=D.results.filter(r=>r.testId===t.id).length;
+    return `<div class="item"><div><b dir="auto">${esc(t.name)} (${t.max})</b><small>${esc(t.date)} · ${esc(clsName(t.classId))} · ${esc(subName(t.subjectId))} · ${n} entries</small></div><div class="acts"><button class="sm alt" data-act="editTest" data-id="${t.id}">Edit</button><button class="sm del" data-act="delTest" data-id="${t.id}">Delete</button></div></div>`;
+  }).join('')||'<p class="muted">Abhi koi test nahi.</p>';
+}
+/* Marks from photo: parse lines into roll / name / obtained */
+function parseMarks(text){
+  return String(text).split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const nums=[...l.matchAll(/\d+(?:\.\d+)?/g)].map(m=>m[0]);
+    if(!nums.length) return null;
+    const obt=nums[nums.length-1];
+    const first=l.match(/^\s*(\d{1,3})(?=\D)/);
+    const roll=first&&nums.length>=2&&first[1]!==obt?first[1]:'';
+    const nm=(l.match(/[A-Za-z؀-ۿ][A-Za-z؀-ۿ .'\-]*/)||[''])[0].trim();
+    return {roll,name:nm,obt};
+  }).filter(Boolean);
+}
+async function ocr(file,lang){
+  await loadTess();
+  const r=await window.Tesseract.recognize(file,lang);
+  return (r&&r.data&&r.data.text)||'';
+}
+let tessP=null;
+function loadTess(){
+  if(window.Tesseract) return Promise.resolve();
+  if(!tessP) tessP=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload=res; s.onerror=()=>{ tessP=null; rej(new Error('Internet chahiye (OCR load nahi hua)')); };
+    document.head.appendChild(s);
+  });
+  return tessP;
+}
+ACT.readMarks=async()=>{
+  const f=$('mPhoto').files[0]; if(!f) return toast('Photo chunein');
+  if(!testOf($('mTest').value)) return toast('Pehle test select karein');
+  toast('Photo padh rahe hain… (30 sec tak)');
+  try{
+    const rows=parseMarks(await ocr(f,$('mLang').value));
+    if(!rows.length) return toast('Marks nahi mile, clear photo lein');
+    $('mOcr').innerHTML='<p class="muted">Check karein aur sahi karein, phir save karein.</p>'+
+      rows.map(r=>`<div class="grow ocr"><input data-ocr="roll" value="${esc(r.roll)}" placeholder="Roll"><input data-ocr="name" dir="auto" value="${esc(r.name)}" placeholder="Name"><input data-ocr="obt" type="number" step="0.5" value="${esc(r.obt)}"></div>`).join('')+
+      '<div class="row" style="margin-top:10px"><button data-act="saveOcr">Save these marks</button></div>';
+  }catch(e){ toast(e.message); }
+};
+ACT.saveOcr=()=>{
+  const t=testOf($('mTest').value); if(!t) return toast('Test select karein');
+  const studs=D.students.filter(s=>s.classId===t.classId);
+  let ok=0; const miss=[];
+  document.querySelectorAll('#mOcr .ocr').forEach(row=>{
+    const roll=row.querySelector('[data-ocr=roll]').value.trim();
+    const name=row.querySelector('[data-ocr=name]').value.trim();
+    const obt=Number(row.querySelector('[data-ocr=obt]').value);
+    if(isNaN(obt)||obt<0||obt>t.max){ miss.push(name||roll||'?'); return; }
+    let s=roll?studs.find(x=>x.roll===roll):null;
+    if(!s&&name.length>=3){ const nm=norm(name); s=studs.find(x=>norm(x.name)===nm)||studs.find(x=>norm(x.name).length>=3&&(norm(x.name).includes(nm)||nm.includes(norm(x.name)))); }
+    if(!s){ miss.push(name||roll||'?'); return; }
+    putResult(t.id,s.id,obt,false); ok++;
+  });
+  save(); refresh(); toast(`${ok} saved${miss.length?'. Match nahi hua: '+miss.slice(0,3).join(', '):''}`);
+  if(ok) $('mOcr').innerHTML='';
+};
+
+/* ---------- results search, CSV, class report ---------- */
+function matches(x,q){
+  const words=[clsName(x.t.classId),x.s.roll,x.s.name,x.s.father,subName(x.t.subjectId),x.t.name,x.t.date].join(' ').toLowerCase().split(/\s+/);
+  return q.every(tok=>words.some(w=>w.startsWith(tok)));
+}
+function filtered(){
+  const q=$('rQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const c=$('rClass').value, s=$('rSub').value, f=$('rFrom').value, to=$('rTo').value;
+  return allRows().filter(x=>(!c||x.t.classId===c)&&(!s||x.t.subjectId===s)&&(!f||x.t.date>=f)&&(!to||x.t.date<=to)&&matches(x,q))
+    .sort((a,b)=>b.t.date.localeCompare(a.t.date)||clsName(a.t.classId).localeCompare(clsName(b.t.classId),undefined,{numeric:true})||cmpRoll(a.s.roll,b.s.roll));
+}
+function renderResults(){
+  const rows=filtered();
+  $('rCount').textContent=`${rows.length} result(s)`;
+  $('rList').innerHTML=rows.map(({r,t,s})=>{
+    const p=pctOf(r.obt,t.max); const pass=!r.absent&&p>=subObj(t.subjectId).pass;
+    return `<div class="item"><div><b dir="auto">${esc(s.name)}</b> <small style="display:inline">Roll ${esc(s.roll)} · ${esc(clsName(t.classId))}</small><small dir="auto">${esc(subName(t.subjectId))} · ${esc(t.name)} · ${esc(t.date)}</small></div><div style="text-align:right"><b>${r.absent?'AB':r.obt+' / '+t.max}</b><small class="${pass?'pass':'fail'}">${r.absent?'Absent':pass?'Pass':'Fail'} · ${grade(p)}</small><div class="acts" style="justify-content:flex-end"><button class="sm alt" data-act="editResult" data-id="${r.id}">Edit</button><button class="sm del" data-act="delResult" data-id="${r.id}">Del</button></div></div></div>`;
+  }).join('')||'<p class="muted">Koi result nahi mila.</p>';
+}
+function resultCsv(rows){
+  return toCsv([['Date','Class','Roll','Name',"Father's name",'Subject','Test','Max','Obtained','Percent','Status']].concat(rows.map(({r,t,s})=>{
+    const p=pctOf(r.obt,t.max);
+    return [t.date,clsName(t.classId),s.roll,s.name,s.father,subName(t.subjectId),t.name,t.max,r.absent?'AB':r.obt,r.absent?'':p,r.absent?'Absent':(p>=subObj(t.subjectId).pass?'Pass':'Fail')];
+  })));
+}
+ACT.exportRes=()=>{
+  const rows=filtered(); if(!rows.length) return toast('Pehle results filter karein');
+  download(`results-${today()}.csv`,resultCsv(rows),'text/csv');
+};
+ACT.exportCsvAll=()=>{
+  const rows=allRows(); if(!rows.length) return toast('Abhi koi result nahi');
+  download(`all-results-${today()}.csv`,resultCsv(rows),'text/csv');
+};
+ACT.editResult=btn=>{
+  const r=D.results.find(x=>x.id===btn.dataset.id); if(!r) return;
+  const t=testOf(r.testId), s=studOf(r.studentId); if(!t||!s) return;
+  openSheet(`${s.name} · ${subName(t.subjectId)} · ${t.name}`,[
+    {k:'obt',label:`Obtained (max ${t.max})`,type:'number',step:'0.5',value:r.obt},
+    {k:'absent',label:'Absent',type:'check',value:r.absent}
+  ],v=>{
+    const o=Number(v.obt);
+    if(!v.absent&&(isNaN(o)||o<0||o>t.max)) return toast('Marks sahi likhein');
+    r.obt=v.absent?0:o; r.absent=!!v.absent; save(); closeSheet(); refresh(); toast('Updated');
+  });
+};
+ACT.delResult=btn=>armDel(btn,()=>{ D.results=D.results.filter(r=>r.id!==btn.dataset.id); save(); refresh(); });
+function matrixRows(c){
+  const tests=D.tests.filter(t=>t.classId===c).sort((a,b)=>a.date.localeCompare(b.date)||subName(a.subjectId).localeCompare(subName(b.subjectId)));
+  const studs=D.students.filter(s=>s.classId===c).sort((a,b)=>cmpRoll(a.roll,b.roll));
+  const head=['Roll','Name'].concat(tests.map(t=>`${subName(t.subjectId)} ${t.name} ${t.date} /${t.max}`),['Total %']);
+  const body=studs.map(s=>{
+    let o=0,m=0;
+    const cells=tests.map(t=>{ const r=D.results.find(x=>x.testId===t.id&&x.studentId===s.id); if(!r) return '-'; if(r.absent) return 'AB'; o+=r.obt; m+=t.max; return r.obt; });
+    return [s.roll,s.name].concat(cells,[m?pctOf(o,m):'-']);
+  });
+  return {head,body};
+}
+function renderMatrix(){
+  const c=$('rcClass').value, box=$('rcTable');
+  if(!c){ box.innerHTML='<p class="muted">Class chunein.</p>'; return; }
+  const {head,body}=matrixRows(c);
+  if(head.length<=3){ box.innerHTML='<p class="muted">Is class ka koi test nahi.</p>'; return; }
+  box.innerHTML=`<div style="overflow:auto"><table><tr>${head.map((h,i)=>`<th class="${i<2?'n':''}">${esc(h)}</th>`).join('')}</tr>${body.map(row=>`<tr>${row.map((v,i)=>`<td class="${i<2?'n':''}" ${i===1?'dir="auto"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+ACT.exportMatrix=()=>{
+  const c=$('rcClass').value; if(!c) return toast('Class chunein');
+  const {head,body}=matrixRows(c);
+  download(`class-report-${clsName(c)}-${today()}.csv`,toCsv([head].concat(body)),'text/csv');
+};
+ACT.reportCard=btn=>{
+  const s=studOf(btn.dataset.id); if(!s) return;
+  const showMarks=$('rcMarks')?$('rcMarks').checked:true;
+  const mine=allRows().filter(x=>x.s.id===s.id);
+  const subIds=[...new Set(mine.map(x=>x.t.subjectId))].sort((a,b)=>subName(a).localeCompare(subName(b)));
+  let TO=0,TM=0,gpaSum=0,gpaN=0,fail=false;
+  const rows=subIds.map(sid=>{
+    const xs=mine.filter(x=>x.t.subjectId===sid);
+    let o=0,m=0;
+    xs.forEach(({r,t})=>{ if(!r.absent){ o+=r.obt; m+=t.max; } });
+    const sub=subObj(sid); const p=pctOf(o,m); const g=grade(p); const gp=m?gpaOf(p):null;
+    const status=!m?'Absent':(p>=sub.pass?'Pass':'Fail');
+    if(m){ TO+=o; TM+=m; }
+    if(gp!==null){ gpaSum+=gp; gpaN++; }
+    if(status==='Fail') fail=true;
+    return `<tr><td class="n" dir="auto">${esc(sub.name)}</td><td>${xs.length}</td>${showMarks?`<td>${m?o:'AB'}</td><td>${m}</td>`:''}<td>${m?p+'%':'-'}</td><td><b>${m?g:'-'}</b></td><td>${gp===null?'-':gp.toFixed(1)}</td><td>${status}</td></tr>`;
+  }).join('');
+  const op=pctOf(TO,TM), og=grade(op), ogpa=gpaN?gpaSum/gpaN:0;
+  const result=!TM?'-':(fail?'FAIL':'PASS');
+  $('printArea').innerHTML=`<h2>Result Card</h2>
+  <p><b dir="auto">${esc(s.name)}</b> · Admission: ${esc(s.admission||'-')} · Roll ${esc(s.roll)} · Class ${esc(clsName(s.classId))}<br>Father: <span dir="auto">${esc(s.father)}</span></p>
+  <table><tr><th class="n">Subject</th><th>Tests</th>${showMarks?'<th>Obtained</th><th>Max</th>':''}<th>%</th><th>Grade</th><th>GPA</th><th>Status</th></tr>${rows||'<tr><td colspan="8">No results</td></tr>'}</table>
+  <p><b>Overall: ${showMarks?TO+' / '+TM+' = ':''}${op}% · Grade ${og} · GPA ${ogpa.toFixed(2)} · Result: ${result}</b></p>
+  <p class="muted">Grading: FBISE naya scale. Subject pass % Classes tab mein set hota hai.</p>
+  <p>Class Teacher: ____________________ &nbsp; Principal: ____________________</p>`;
+  window.print();
+};
+
+/* ---------- question bank, OCR for papers, paper generator ---------- */
+ACT.addQ=()=>{
+  const sub=$('qSub').value, text=$('qText').value.trim();
+  if(!sub) return toast('Subject chunein');
+  if(!text) return toast('Question likhein');
+  D.questions.push({id:uid(),subject:sub,type:$('qType').value,text,marks:Number($('qMarks').value)||1,answer:$('qAns').value.trim()});
+  save(); $('qText').value=''; $('qAns').value=''; refresh(); toast('Question saved');
+};
+function parseQs(text,sub){
+  return String(text).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
+    let marks=null, l=line;
+    const m=l.match(/\[(\d+)\]\s*$/);
+    if(m){ marks=Number(m[1]); l=l.slice(0,m.index).trim(); }
+    l=l.replace(/^\s*[\d٠-٩۰-۹]+\s*[.)\-:]\s*/,'');
+    const mcq=/\(a\)|\ba\)|\ba\./i.test(l);
+    if(marks==null) marks=mcq?1:2;
+    return {id:uid(),subject:sub,type:mcq?'MCQ':(marks>=5?'Long':'Short'),text:l,marks,answer:''};
+  }).filter(q=>q.text);
+}
+function addFromText(srcId){
+  const sub=$('qSub').value; if(!sub) return toast('Subject chunein');
+  const qs=parseQs($(srcId).value,sub); if(!qs.length) return toast('Kuch nahi mila');
+  D.questions.push(...qs); save(); $(srcId).value=''; refresh(); toast(qs.length+' questions added');
+}
+ACT.addBulk=()=>addFromText('qBulk');
+ACT.addOcr=()=>addFromText('qOcr');
+ACT.readQ=async()=>{
+  const f=$('qPhoto').files[0]; if(!f) return toast('Photo chunein');
+  toast('Photo padh rahe hain… (30 sec tak)');
+  try{ $('qOcr').value=(await ocr(f,$('qLang').value)).trim(); toast('Text aa gaya, check karke add karein'); }
+  catch(e){ toast(e.message); }
+};
+ACT.editQ=btn=>{
+  const q=by(D.questions,btn.dataset.id); if(!q) return;
+  openSheet('Edit question',[
+    {k:'text',label:'Question',type:'textarea',value:q.text},
+    {k:'type',label:'Type',type:'select',options:['MCQ','Short','Long'].map(t=>`<option value="${t}">${t}</option>`).join(''),value:q.type},
+    {k:'marks',label:'Marks',type:'number',value:q.marks},
+    {k:'answer',label:'Answer',type:'textarea',value:q.answer}
+  ],v=>{
+    if(!v.text.trim()) return toast('Question likhein');
+    Object.assign(q,{text:v.text.trim(),type:v.type,marks:Number(v.marks)||1,answer:v.answer.trim()});
+    save(); closeSheet(); refresh(); toast('Updated');
+  });
+};
+ACT.delQ=btn=>armDel(btn,()=>{ D.questions=D.questions.filter(q=>q.id!==btn.dataset.id); save(); refresh(); });
+function renderQs(){
+  const f=$('qFilter').value;
+  const list=D.questions.filter(q=>!f||q.subject===f);
+  $('qList').innerHTML=list.map(q=>`<div class="item"><div><small>${esc(subName(q.subject))} · ${esc(q.type)} · ${q.marks} marks</small><span dir="auto">${esc(q.text)}</span></div><div class="acts"><button class="sm alt" data-act="editQ" data-id="${q.id}">Edit</button><button class="sm del" data-act="delQ" data-id="${q.id}">Del</button></div></div>`).join('')||'<p class="muted">Is subject ke questions nahi.</p>';
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+ACT.genPaper=()=>{
+  const sub=$('pSub').value; const n=Math.max(1,Number($('pCount').value)||10);
+  if(!sub) return toast('Subject chunein');
+  const pool=D.questions.filter(q=>q.subject===sub);
+  if(!pool.length) return toast('Is subject ke questions nahi hain, pehle add karein');
+  const picked=shuffle(pool.slice()).slice(0,n);
+  $('pEdit').innerHTML=`<div class="grid2"><div><label>Paper title</label><input id="ptTitle" dir="auto" value="${esc(subName(sub))} Test"></div><div><label>Time (minutes)</label><input id="ptTime" type="number" value="30"></div></div>`+
+    `<p class="muted">Har question edit kar sakti hain. Marks bhi badal sakti hain. Dobara generate karne se naye random questions aayenge.</p>`+
+    picked.map(q=>`<div class="pq"><textarea data-pq="${q.id}" dir="auto" rows="2">${esc(q.text)}</textarea><input type="number" data-pm="${q.id}" value="${q.marks}" title="Marks"></div>`).join('')+
+    `<div class="row"><button data-act="printPaper">Print paper</button><button class="alt" data-act="printKey">Print answer key</button></div>`;
+};
+function paperItems(){
+  return [...document.querySelectorAll('[data-pq]')].map(el=>{
+    const id=el.dataset.pq; const q=by(D.questions,id)||{};
+    const mEl=document.querySelector(`[data-pm="${id}"]`);
+    return {text:el.value.trim(),marks:Number(mEl?mEl.value:0)||0,answer:q.answer||''};
+  }).filter(x=>x.text);
+}
+function printDoc(title,items,key){
+  const total=items.reduce((a,x)=>a+x.marks,0);
+  const head=key?`<h2 dir="auto">Answer Key: ${esc(title)}</h2>`:`<h2 dir="auto">${esc(title)}</h2><p>Class: ________ &nbsp; Name: ______________________ &nbsp; Roll: ______ &nbsp; Time: ${esc($('ptTime').value)} min &nbsp; Total Marks: ${total}</p>`;
+  $('printArea').innerHTML=head+'<ol class="pp">'+items.map(x=>key
+    ?`<li dir="auto"><div>${esc(x.text)}</div><small>Answer: ${esc(x.answer||'—')}</small></li>`
+    :`<li dir="auto"><div>${esc(x.text)}</div><small>(${x.marks} marks)</small></li>`).join('')+'</ol>';
+  window.print();
+}
+ACT.printPaper=()=>{
+  if(!$('ptTitle')) return toast('Pehle paper generate karein');
+  const items=paperItems(); if(!items.length) return toast('Paper khali hai');
+  printDoc($('ptTitle').value||'Test',items,false);
+};
+ACT.printKey=()=>{
+  if(!$('ptTitle')) return toast('Pehle paper generate karein');
+  const items=paperItems(); if(!items.length) return toast('Paper khali hai');
+  printDoc($('ptTitle').value||'Test',items,true);
+};
+
+/* ---------- lesson plans ---------- */
+ACT.saveLesson=()=>{
+  const cls=$('lCls').value, sub=$('lSub').value, title=$('lTitle').value.trim();
+  if(!cls||!sub||!title) return toast('Class, subject aur title likhein');
+  D.lessons.push({id:uid(),classId:cls,subjectId:sub,title,date:$('lDate').value||today(),obj:$('lObj').value,act:$('lAct').value,hw:$('lHw').value});
+  save(); ['lTitle','lObj','lAct','lHw'].forEach(i=>$(i).value=''); refresh(); toast('Lesson plan saved');
+};
+ACT.printLesson=btn=>{
+  const l=by(D.lessons,btn.dataset.id); if(!l) return;
+  $('printArea').innerHTML=`<h2 dir="auto">${esc(l.title)}</h2><p>${esc(clsName(l.classId))} · ${esc(subName(l.subjectId))} · ${esc(l.date)}</p><h3>Objectives</h3><p dir="auto" style="white-space:pre-wrap">${esc(l.obj)}</p><h3>Activities</h3><p dir="auto" style="white-space:pre-wrap">${esc(l.act)}</p><h3>Homework</h3><p dir="auto" style="white-space:pre-wrap">${esc(l.hw)}</p>`;
+  window.print();
+};
+ACT.delLesson=btn=>armDel(btn,()=>{ D.lessons=D.lessons.filter(l=>l.id!==btn.dataset.id); save(); refresh(); });
+function renderLessons(){
+  $('lList').innerHTML=D.lessons.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="item"><div><b dir="auto">${esc(l.title)}</b><small>${esc(l.date)} · ${esc(clsName(l.classId))} · ${esc(subName(l.subjectId))}</small></div><div class="acts"><button class="sm alt" data-act="printLesson" data-id="${l.id}">Print</button><button class="sm del" data-act="delLesson" data-id="${l.id}">Del</button></div></div>`).join('')||'<p class="muted">Abhi koi lesson plan nahi.</p>';
+}
+
+/* ---------- backup & restore ---------- */
+ACT.exportBackup=()=>{
+  D.lastBackup=Date.now(); if(!save()) return;
+  download(`school-desk-backup-${today()}.json`,JSON.stringify(D,null,1),'application/json');
+  refresh(); toast('Backup downloaded');
+};
+ACT.importBackup=btn=>{
+  const f=$('impFile').files[0]; if(!f) return toast('Backup file chunein');
+  armDel(btn,async()=>{
+    try{
+      const obj=JSON.parse(await f.text());
+      if(!obj||!Array.isArray(obj.students)||!Array.isArray(obj.results)) throw new Error('File sahi nahi');
+      D=Object.assign(blank(),obj); loadErr=false; save(); refresh(); toast('Data restored');
+    }catch(e){ toast('Import fail: '+e.message); }
+  },'Yes, replace all');
+};
+function renderBackup(){
+  $('bkInfo').textContent=`Last backup: ${D.lastBackup?new Date(D.lastBackup).toLocaleString():'never'} · Students: ${D.students.length} · Results: ${D.results.length}`;
+}
+function renderBanner(){
+  const b=$('bk');
+  if(loadErr){ b.style.display='block'; b.textContent='Data load error. Backup file se restore karein.'; return; }
+  const old=!D.lastBackup||Date.now()-D.lastBackup>7*864e5;
+  const has=D.results.length||D.students.length;
+  b.style.display=(old&&has)?'block':'none';
+  b.textContent='7 din se backup nahi liya. Backup tab mein download karein.';
+}
+
+/* ---------- Excel import / export and class teacher ---------- */
+let xlP=null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve();
+  if(!xlP) xlP=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.onload=res; s.onerror=()=>{ xlP=null; rej(new Error('Internet chahiye (Excel library load nahi hui)')); };
+    document.head.appendChild(s);
+  });
+  return xlP;
+}
+const HDR={
+  admission:['admission','admno','admissionno','admissionnumber','adm'],
+  roll:['roll','rollno','rollnumber'],
+  name:['name','studentname','student','naam'],
+  className:['class','section','classname'],
+  cnic:['cnic','studentcnic','bform','bformno'],
+  dob:['dob','dateofbirth','birth'],
+  gender:['gender','sex'],
+  father:['father','fathername','fathersname'],
+  fatherCnic:['fathercnic'],
+  fatherProf:['fatherprofession','profession','occupation','fatherjob'],
+  mother:['mother','mothername','mothersname'],
+  motherCnic:['mothercnic'],
+  phone:['phone','mobile','contact','cell'],
+  email:['email','gmail','gmailid','gmailids','emailid'],
+  address:['address'],
+  notes:['notes','remarks']
+};
+const nk=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'');
+function mapRow(row){
+  const out={};
+  for(const h in row){
+    const key=nk(h);
+    for(const f in HDR){
+      if(out[f]===undefined&&HDR[f].includes(key)) out[f]=String(row[h]==null?'':row[h]).trim();
+    }
+  }
+  return out;
+}
+function planRow(r){
+  if(!r.name||!r.className) return 'skip';
+  const cls=D.classes.find(c=>c.name.toLowerCase()===r.className.toLowerCase());
+  if(r.admission&&D.students.some(s=>s.admission===r.admission)) return 'update';
+  if(cls&&r.roll&&D.students.some(s=>s.classId===cls.id&&s.roll===r.roll)) return 'update';
+  return 'add';
+}
+function findOrCreateClass(name){
+  const n=name.trim();
+  let c=D.classes.find(x=>x.name.toLowerCase()===n.toLowerCase());
+  if(!c){ c={id:uid(),name:n}; D.classes.push(c); }
+  return c;
+}
+let pendingRows=null;
+ACT.readXl=async()=>{
+  const f=$('impXl').files[0]; if(!f) return toast('File chunein (.xlsx ya .csv)');
+  try{
+    await loadXlsx();
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    pendingRows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false}).map(mapRow);
+    const c={add:0,update:0,skip:0};
+    pendingRows.forEach(r=>c[planRow(r)]++);
+    $('xlPreview').innerHTML=`<p>${pendingRows.length} rows mili. Naye: <b>${c.add}</b> · Update: <b>${c.update}</b> · Skip (naam ya class nahi): <b>${c.skip}</b></p><div class="row"><button data-act="importXl">Import now</button><button class="alt" data-act="cancelXl">Cancel</button></div>`;
+  }catch(e){ toast(e.message||'File read nahi hui'); }
+};
+ACT.cancelXl=()=>{ pendingRows=null; $('xlPreview').innerHTML=''; $('impXl').value=''; };
+function doImport(){
+  if(!pendingRows) return toast('Pehle file read karein');
+  let add=0, upd=0; const skip=[];
+  for(const r of pendingRows){
+    if(!r.name||!r.className){ skip.push(r.name||'(naam nahi)'); continue; }
+    const cls=findOrCreateClass(r.className);
+    const data={};
+    SF.forEach(([k])=>{ if(r[k]) data[k]=r[k]; });
+    const s=(data.admission&&D.students.find(x=>x.admission===data.admission))
+      ||(data.roll&&D.students.find(x=>x.classId===cls.id&&x.roll===data.roll));
+    if(s){ Object.assign(s,data,{classId:cls.id}); upd++; }
+    else { D.students.push(Object.assign({id:uid()},data,{classId:cls.id})); add++; }
+  }
+  pendingRows=null; $('impXl').value=''; $('xlPreview').innerHTML='';
+  save(); refresh();
+  toast(`Import: ${add} naye, ${upd} update${skip.length?', skip '+skip.length:''}`);
+}
+ACT.importXl=btn=>armDel(btn,doImport,'Yes, import now');
+ACT.saveTeacher=()=>{
+  const c=by(D.classes,$('recClass').value); if(!c) return toast('Class chunein');
+  c.teacher={name:$('tc_name').value.trim(),cnic:$('tc_cnic').value.trim(),phone:$('tc_phone').value.trim(),email:$('tc_email').value.trim(),subjects:$('tc_subjects').value.trim()};
+  save(); toast('Teacher saved');
+};
+function renderTeacher(){
+  const box=$('teacherForm'); if(!box) return;
+  const c=by(D.classes,$('recClass').value)||{}; const t=c.teacher||{};
+  box.innerHTML=`<div class="grid2"><label>Teacher name<input id="tc_name" dir="auto" value="${esc(t.name)}"></label><label>Teacher CNIC<input id="tc_cnic" value="${esc(t.cnic)}"></label><label>Phone<input id="tc_phone" value="${esc(t.phone)}"></label><label>Gmail ID<input id="tc_email" value="${esc(t.email)}"></label><label style="grid-column:1/-1">Subjects taught<input id="tc_subjects" dir="auto" value="${esc(t.subjects)}"></label></div>`;
+  box.dataset.cls=$('recClass').value;
+}
+function renderRecords(){
+  const box=$('teacherForm'); if(!box) return;
+  if(!box.innerHTML||box.dataset.cls!==$('recClass').value) renderTeacher();
+}
+function studRows(c){
+  return D.students.filter(s=>!c||s.classId===c)
+    .sort((a,b)=>clsName(a.classId).localeCompare(clsName(b.classId),undefined,{numeric:true})||cmpRoll(a.roll,b.roll))
+    .map(s=>({Class:clsName(s.classId),Admission:s.admission||'',Roll:s.roll||'',Name:s.name||'','Student CNIC':s.cnic||'','Date of birth':s.dob||'',Gender:s.gender||'','Father name':s.father||'','Father CNIC':s.fatherCnic||'','Father profession':s.fatherProf||'','Mother name':s.mother||'','Mother CNIC':s.motherCnic||'',Phone:s.phone||'','Gmail ID(s)':s.email||'',Address:s.address||'',Notes:s.notes||''}));
+}
+function resRowsOf(c){
+  return allRows().filter(x=>!c||x.t.classId===c)
+    .sort((a,b)=>a.t.date.localeCompare(b.t.date)||cmpRoll(a.s.roll,b.s.roll))
+    .map(({r,t,s})=>({Date:t.date,Class:clsName(t.classId),Subject:subName(t.subjectId),Test:t.name,Max:t.max,Roll:s.roll,Name:s.name,Obtained:r.absent?'AB':r.obt}));
+}
+async function writeXlsx(fileName,sheets){
+  await loadXlsx();
+  const wb=XLSX.utils.book_new();
+  sheets.forEach(([n,rows])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{'(khali)':''}]),n));
+  XLSX.writeFile(wb,fileName);
+}
+ACT.exportClassXlsx=async()=>{
+  const c=$('recClass').value; if(!c) return toast('Class chunein');
+  const t=(by(D.classes,c)||{}).teacher||{};
+  try{
+    await writeXlsx(`${clsName(c)}-record-${today()}.xlsx`,[
+      ['Students',studRows(c)],
+      ['Results',resRowsOf(c)],
+      ['Class Teacher',[{Name:t.name||'',CNIC:t.cnic||'',Phone:t.phone||'',Gmail:t.email||'',Subjects:t.subjects||''}]]
+    ]);
+  }catch(e){ toast(e.message); }
+};
+ACT.exportAllXlsx=async()=>{
+  try{ await writeXlsx(`all-students-${today()}.xlsx`,[['Students',studRows('')],['Results',resRowsOf('')]]); }
+  catch(e){ toast(e.message); }
+};
+
+/* ---------- refresh & wiring ---------- */
+function refresh(){
+  renderStudentForm(); fillSelects(); fillTests(); renderClasses(); renderStudents(); renderGrid(); renderTests();
+  renderResults(); renderMatrix(); renderQs(); renderLessons(); renderBackup(); renderBanner(); renderRecords();
+}
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+name));
+  document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tab]'); if(tb){ showTab(tb.dataset.tab); return; }
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const fn=ACT[b.dataset.act]; if(fn) fn(b);
+});
+document.addEventListener('change',e=>{
+  const a=e.target.dataset&&e.target.dataset.abs;
+  if(a){ const inp=document.querySelector(`[data-stu="${a}"]`); if(inp){ inp.disabled=e.target.checked; if(e.target.checked) inp.value=''; } }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.dataset||!e.target.dataset.stu) return;
+  e.preventDefault();
+  const all=[...document.querySelectorAll('[data-stu]:not([disabled])')];
+  const next=all[all.indexOf(e.target)+1]; if(next) next.focus();
+});
+const LIVE={rQ:renderResults,rClass:renderResults,rSub:renderResults,rFrom:renderResults,rTo:renderResults,rcClass:renderMatrix,qFilter:renderQs,stFilter:renderStudents,stQ:renderStudents,recClass:renderRecords,mTest:renderGrid};
+for(const id in LIVE){ const el=$(id); if(el){ el.addEventListener('input',LIVE[id]); el.addEventListener('change',LIVE[id]); } }
+document.querySelectorAll('input,textarea,select').forEach(el=>{ if(!el.dir) el.dir='auto'; });
+$('tDate').value=today(); $('lDate').value=today();
+$('ver').textContent='v3.2';
+showTab('classes');
+refresh();
+if(loadErr) toast('Data load error. Backup restore karein.');
+</script>
+</body>
+</html>
